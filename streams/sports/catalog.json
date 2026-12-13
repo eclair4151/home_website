@@ -6,6 +6,7 @@
       "name": "StreamEast",
       "version": 1,
       "enabled": true,
+      "order": 3,
       "domains": {
         "base": "https://streamseast.dad",
         "discover": {
@@ -23,7 +24,7 @@
         "sports": {
           "url": "{base}/",
           "layout": "menu",
-          "list": "nav a.nav-link[href]:not([href='/'])",
+          "list": "nav a[href^='/']:not(.hm)",
           "item": {
             "title": "@text",
             "url": "@href"
@@ -35,41 +36,30 @@
           "groupBy": "state",
           "refreshSec": 60,
           "require": ["url"],
-          "list": ["a.matches[href]", ".matches-main a[href]"],
+          "list": "a.gm[href]",
           "item": {
             "url": "@href",
-            "title": ["@aria-label", ".matches-team@text"],
-            "subtitle": { "sel": ".team-name", "all": true, "join": " vs " },
-            "images": "img.team-logo@src[]",
+            "title": [".info b@text", { "sel": ".tm b", "all": true, "join": " vs " }],
+            "subtitle": { "sel": ".tm b", "all": true, "join": " vs " },
+            "images": "img.b@src[]",
             "state": [
-              { "sel": ".status-badge", "attr": "class", "map": { "bg-success": "live", "bg-danger": "final" } },
-              { "sel": ".truncate", "const": "upcoming" },
+              { "attr": "class", "map": { "is-live": "live" } },
+              { "sel": ".tm", "const": "upcoming" },
               { "const": "channel" }
             ],
-            "badge": [".status-badge@text", ".truncate@text"],
-            "startTime": {
-              "sel": ".truncate",
-              "attr": "html",
-              "regex": "moment\\('([^']+)'\\)",
-              "pipe": [{ "date": ["ISO"] }]
-            },
-            "eventId": { "from": "url", "regex": "(\\d{6,})" }
+            "startTime": { "attr": "data-ts", "pipe": [{ "date": ["EPOCH"] }] }
           },
           "next": [
-            { "match": "/redzone$", "page": "game" },
-            { "match": "/\\d{6,}/", "page": "game" }
+            { "match": "/match/", "page": "game" }
           ]
         },
         "game": {
           "autoPlay": true,
           "fields": {
-            "title": ["h1.match-head@text", "title@text"],
-            "subtitle": "h2.h-title@text",
-            "images": "img.mph-teamlogo@src[]",
-            "badge": ".match-score@text"
+            "title": [".ptitle@text", "title@text"]
           },
           "sources": {
-            "list": "#mainDiv iframe.embed-responsive-item[src]",
+            "list": "iframe#player[src]",
             "item": {
               "url": "@src",
               "label": { "const": "Main" }
@@ -123,6 +113,7 @@
       "name": "StreamEast",
       "version": 1,
       "enabled": true,
+      "order": 2,
       "domains": { "base": "https://streameasto.cx" },
       "http": {
         "fetch": "http",
@@ -174,6 +165,7 @@
       "name": "StreamEast",
       "version": 1,
       "enabled": true,
+      "order": 1,
       "domains": {
         "base": "https://streameast.cool"
       },
