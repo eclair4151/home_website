@@ -136,7 +136,10 @@
           "require": ["url", "title"],
           "list": "a.card-link[href]",
           "item": {
-            "url": { "attr": "href", "replace": ["streameasto.cx", "streamseaste.cx"] },
+            "url": {
+              "attr": "href",
+              "replace": { "regex": true, "from": "^https?://[^/]+/live/[^/]+/(\\d{4}-\\d{2}-\\d{2})/([^/?#]+).*$", "to": "https://streameastol.cx/watch/$2-$1" }
+            },
             "title": ".card-title@text",
             "category": ".card-cat@text",
             "state": { "sel": ".card-live-pill", "window": ["data-starts", "data-ends"] },
