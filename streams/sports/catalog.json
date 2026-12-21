@@ -1,5 +1,8 @@
 {
   "schema": 1,
+  "fantasyLeagues": [
+    { "url": "https://sleeper.com/leagues/1389720435939094529" }
+  ],
   "providers": [
     {
       "id": "streameast-test",
